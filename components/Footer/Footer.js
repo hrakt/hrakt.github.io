@@ -1,29 +1,25 @@
-import styles from "../Footer/Footer.module.scss";
-import SvgIcon from "../SvgIcon";
+import Link from "next/link";
+import Section from "../Section/Section";
+import Logo from "../Logo/Logo";
+import { site } from "../../lib/site";
+import styles from "./Footer.module.scss";
 
-const Footer = () => {
-  return (
-    <div className={styles.container}>
-      <div className={styles.logoContainer}>
-        <SvgIcon iconType="Logo" className={styles.logo} />
-      </div>
-      <p className={styles.iconHeading}>Find me here:</p>
-      <div className={styles.iconContainer}>
-        <a href="//github.com/hrakt/" className={styles.icon}>
-          <SvgIcon iconType="Github" className={styles.github} />
-        </a>
-
-        <a href="//www.linkedin.com/in/hrakt/" className={styles.icon}>
-          <SvgIcon iconType="Linkedin" className={styles.linkedin} />
-        </a>
-        <a href="//dribbble.com/hrakt" className={styles.icon}>
-          <SvgIcon iconType="Dribble" className={styles.dribble} />
-        </a>
-      </div>
-
-      <p>© Hrak Torousian. All rights reserved. {new Date().getFullYear()}</p>
+const Footer = () => (
+  <Section as="footer" dark className={styles.inner}>
+    <div className={styles.signoff}>
+      <Logo size={32} />
+      <p className={styles.thanks}>
+        Thanks for coming by.
+        <br />
+        <span className={styles.muted}>See you around.</span>
+      </p>
     </div>
-  );
-};
+    <p className={styles.meta}>
+      ©{new Date().getFullYear()}
+      <br />
+      <Link href="/blog">Blog</Link> / {site.name}
+    </p>
+  </Section>
+);
 
 export default Footer;
