@@ -32,10 +32,8 @@ export async function getStaticProps() {
 
 export default function BlogPage({ posts }) {
   return (
-    <div>
-      <DefaultLayout>
-        <Blog posts={posts} />
-      </DefaultLayout>
-    </div>
+    <DefaultLayout title="Blog" description="Notes on building for the web.">
+      <Blog posts={posts} />
+    </DefaultLayout>
   );
 }

@@ -72,10 +72,8 @@ export const getStaticProps = async (context) => {
 
 export default function Post({ post }) {
   return (
-    <div>
-      <DefaultLayout>
-        <BlogPost post={post} />
-      </DefaultLayout>
-    </div>
+    <DefaultLayout title={post?.fields?.title}>
+      <BlogPost post={post} />
+    </DefaultLayout>
   );
 }

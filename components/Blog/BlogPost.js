@@ -1,20 +1,23 @@
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
+import Section from "../Section/Section";
+import PageHeader from "./PageHeader";
+import { formatDate } from "./formatDate";
 import styles from "./BlogPost.module.scss";
-import Button from "../Button/index.js";
 
-const BlogPost = ({ post }) => {
-  return (
-    <div className={styles.post}>
-      <h1>{post.fields.title}</h1>
-      <p>{post.fields.date}</p>
-      <div className={styles.content}>
+const BlogPost = ({ post }) => (
+  <>
+    <PageHeader
+      backHref="/blog"
+      backLabel="All posts"
+      title={post.fields.title}
+      subtitle={formatDate(post.fields.date)}
+    />
+    <Section bordered={false} className={styles.body}>
+      <article className={styles.content}>
         {documentToReactComponents(post.fields.body)}
-      </div>
-      <Button link="/blog" className={styles.button} theme="grey">
-        Back to Blog
-      </Button>
-    </div>
-  );
-};
+      </article>
+    </Section>
+  </>
+);
 
 export default BlogPost;
