@@ -1,20 +1,10 @@
 .header {
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  padding-top: 28px;
+  align-items: flex-start;
+  gap: 32px;
+  padding-top: 40px;
   padding-bottom: 40px;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  display: inline-flex;
-  color: var(--fg);
 }
 
 .back {
@@ -22,7 +12,8 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  font-size: 13px;
+  margin: -12px 0;
+  font-size: 14px;
   color: var(--muted);
   transition: color 0.2s ease;
 
@@ -34,18 +25,20 @@
 .titles {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 12px;
 }
 
 .title {
-  font-size: var(--display);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
+  font-size: clamp(36px, 7vw, 56px);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
-.muted {
+.subtitle {
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--muted);
-  max-width: 16em;
 }
 
 .post {
@@ -57,7 +50,7 @@
   transition: background 0.2s ease;
 
   &:hover {
-    background: #f7f7f7;
+    background: var(--tile);
   }
 
   &:hover .arrow {

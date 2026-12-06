@@ -1,11 +1,11 @@
 import Head from "next/head";
+import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import { site } from "../lib/site";
 
-const DefaultLayout = ({ children, title, description }) => {
+const DefaultLayout = ({ children, title, description, intro = false }) => {
   const pageTitle = title ? `${title} — ${site.name}` : site.name;
-  const pageDescription =
-    description || `${site.name} is a full-stack developer building for the web.`;
+  const pageDescription = description || `${site.name}, full-stack developer. ${site.tagline}`;
 
   return (
     <>
@@ -19,6 +19,7 @@ const DefaultLayout = ({ children, title, description }) => {
         <meta name="theme-color" content="#ffffff" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </Head>
+      <Header intro={intro} />
       <main>{children}</main>
       <Footer />
     </>

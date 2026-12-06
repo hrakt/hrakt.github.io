@@ -1,0 +1,50 @@
+@keyframes peek {
+  0% {
+    max-width: 0;
+    opacity: 0;
+  }
+  22%,
+  72% {
+    max-width: 6em;
+    opacity: 1;
+  }
+  100% {
+    max-width: 0;
+    opacity: 0;
+  }
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  line-height: 1;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+
+.bracket {
+  color: var(--accent);
+}
+
+.rest {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 0.5s var(--ease-out), opacity 0.3s ease;
+}
+
+.intro .rest {
+  animation: peek 2.8s 0.5s var(--ease-out) both;
+}
+
+// Hovering or focusing the link that wraps the mark opens it.
+:global(a):hover > .mark .rest,
+:global(a):focus-visible > .mark .rest {
+  animation: none;
+  max-width: 6em;
+  opacity: 1;
+}

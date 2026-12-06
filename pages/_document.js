@@ -9,6 +9,13 @@ export default class MyDocument extends Document {
     return (
       <Html>
         <Head>
+          {/* Host Grotesk (text) and Geist Mono (logo, email, stack) */}
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link
+            href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Host+Grotesk:wght@400..800&display=swap"
+            rel="stylesheet"
+          />
           {/* Global Site Tag (gtag.js) - Google Analytics */}
           <script
             async

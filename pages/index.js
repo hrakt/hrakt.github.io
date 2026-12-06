@@ -1,16 +1,18 @@
 import DefaultLayout from "../layouts";
 import Hero from "../components/Hero/Hero";
-import Stats from "../components/Stats/Stats";
-import Projects from "../components/Projects/Projects";
+import Apps from "../components/Apps/Apps";
+import ClientWork from "../components/ClientWork/ClientWork";
+import Stack from "../components/Stack/Stack";
 import Contact from "../components/Contact/Contact";
-import { stats, projects, links } from "../lib/site";
+import { apps, clients, stack, links } from "../lib/site";
 
 export default function Home() {
   return (
-    <DefaultLayout>
+    <DefaultLayout intro>
       <Hero />
-      <Stats items={stats} />
-      <Projects items={projects} />
+      <Apps items={apps} />
+      <ClientWork items={clients} />
+      <Stack items={stack} />
       <Contact links={links} />
     </DefaultLayout>
   );

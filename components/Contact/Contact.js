@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Section from "../Section/Section";
+import SectionHead from "../SectionHead/SectionHead";
 import styles from "./Contact.module.scss";
 
 const ICONS = {
@@ -13,30 +14,33 @@ const ICONS = {
   blog: "M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4",
 };
 
-const Tile = ({ link }) => {
-  const icon = (
+const LinkTile = ({ link }) => {
+  const body = (
     <>
       <svg
-        width="22"
-        height="22"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
       >
         <path d={ICONS[link.icon]} />
       </svg>
-      <span className={styles.label}>{link.label}</span>
+      <span className={styles.text}>
+        <span className={styles.label}>{link.label}</span>
+        <span className={styles.sub}>{link.sub}</span>
+      </span>
     </>
   );
 
   if (link.href.startsWith("/") && !link.href.includes(".")) {
     return (
       <Link href={link.href} className={styles.tile}>
-        {icon}
+        {body}
       </Link>
     );
   }
@@ -47,25 +51,19 @@ const Tile = ({ link }) => {
       href={link.href}
       className={styles.tile}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+      {...(link.icon === "resume" && { download: true })}
     >
-      {icon}
+      {body}
     </a>
   );
 };
 
 const Contact = ({ links }) => (
-  <Section id="contact" bordered={false} className={styles.contact}>
-    <div className={styles.text}>
-      <h2 className={styles.h2}>Get in touch</h2>
-      <p className={styles.sub}>
-        Want to build something together?
-        <br />
-        Just want to say hi? Send me a note.
-      </p>
-    </div>
+  <Section aria-labelledby="contact-title" id="contact" className={styles.section}>
+    <SectionHead id="contact-title" title="Get in touch" note="Say hi" />
     <div className={styles.grid}>
       {links.map((l) => (
-        <Tile key={l.label} link={l} />
+        <LinkTile key={l.label} link={l} />
       ))}
     </div>
   </Section>
