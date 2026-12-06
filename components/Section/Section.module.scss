@@ -86,13 +86,11 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 @keyframes contentIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
-    filter: blur(2px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
