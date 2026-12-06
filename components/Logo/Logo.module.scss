@@ -1,16 +1,40 @@
-@keyframes peek {
+// The hidden "rak.dev" sits in a one-column grid whose track animates from
+// 0fr to 1fr: the width eases open smoothly (no max-width guesswork), the
+// closing bracket glides along with it, and the letters fade and slide in
+// from a slight blur. Opening is a touch slower than closing.
+
+$open: cubic-bezier(0.22, 1, 0.36, 1); // ease-out-quint
+$close: cubic-bezier(0.4, 0, 0.2, 1);
+
+@keyframes peekTrack {
   0% {
-    max-width: 0;
-    opacity: 0;
+    grid-template-columns: 0fr;
   }
-  22%,
-  72% {
-    max-width: 6em;
-    opacity: 1;
+  25%,
+  70% {
+    grid-template-columns: 1fr;
   }
   100% {
-    max-width: 0;
+    grid-template-columns: 0fr;
+  }
+}
+
+@keyframes peekText {
+  0% {
     opacity: 0;
+    filter: blur(3px);
+    transform: translateX(-6px);
+  }
+  25%,
+  70% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateX(-6px);
   }
 }
 
@@ -30,21 +54,50 @@
 }
 
 .rest {
-  display: inline-block;
-  max-width: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-width 0.5s var(--ease-out), opacity 0.3s ease;
+  display: inline-grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns 0.45s $close;
 }
 
-.intro .rest {
-  animation: peek 2.8s 0.5s var(--ease-out) both;
+.restInner {
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateX(-6px);
+  transition: opacity 0.25s ease, filter 0.3s ease, transform 0.45s $close;
+}
+
+.intro {
+  .rest {
+    animation: peekTrack 3.2s 0.6s $open both;
+  }
+  .restInner {
+    animation: peekText 3.2s 0.6s $open both;
+  }
 }
 
 // Hovering or focusing the link that wraps the mark opens it.
-:global(a):hover > .mark .rest,
-:global(a):focus-visible > .mark .rest {
-  animation: none;
-  max-width: 6em;
-  opacity: 1;
+:global(a):hover > .mark,
+:global(a):focus-visible > .mark {
+  .rest {
+    animation: none;
+    grid-template-columns: 1fr;
+    transition: grid-template-columns 0.6s $open;
+  }
+
+  .restInner {
+    animation: none;
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+    transition: opacity 0.35s ease 0.05s, filter 0.4s ease 0.05s, transform 0.6s $open;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro .rest,
+  .intro .restInner {
+    animation: none;
+  }
 }
