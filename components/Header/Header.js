@@ -4,10 +4,10 @@ import Logo from "../Logo/Logo";
 import { site } from "../../lib/site";
 import styles from "./Header.module.scss";
 
-const Header = ({ intro = false }) => (
+const Header = () => (
   <Section as="header" className={styles.header}>
     <Link href="/" className={styles.home} aria-label={`${site.name}, home`}>
-      <Logo intro={intro} />
+      <Logo />
     </Link>
     <nav className={styles.nav}>
       <Link href="/blog">Writing</Link>
