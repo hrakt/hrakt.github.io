@@ -17,8 +17,43 @@
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 
-  &:hover .track {
+  &:hover .track,
+  &:focus-within .track,
+  &.paused .track {
     animation-play-state: paused;
+  }
+
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -8px -6px -8px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+
+  // Bigger invisible hit area for touch.
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  &:hover {
+    color: var(--accent);
+    background: var(--accent-tint);
   }
 }
 
@@ -69,6 +104,9 @@
     flex-wrap: wrap;
   }
   .set[aria-hidden] {
+    display: none;
+  }
+  .toggle {
     display: none;
   }
 }
