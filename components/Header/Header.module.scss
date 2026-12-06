@@ -1,0 +1,29 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 26px;
+  padding-bottom: 26px;
+}
+
+.home {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  font-size: 20px;
+}
+
+.nav {
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+
+  a {
+    color: var(--muted);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--fg);
+    }
+  }
+}

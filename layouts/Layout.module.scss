@@ -1,0 +1,81 @@
+.page {
+  position: relative;
+}
+
+// The two vertical frame lines, drawn once for the whole page.
+.frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: min(var(--col), calc(100% - 2 * var(--gutter)));
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 2;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+    transform-origin: top;
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
+}
+
+@keyframes frameIn {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+// Load sequence: the frame draws down first; bands then follow in order.
+.page:global(.page-intro) {
+  @media (prefers-reduced-motion: no-preference) {
+    .frame::before,
+    .frame::after {
+      animation: frameIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  > header {
+    --i: 0;
+  }
+
+  > main > :nth-child(1) {
+    --i: 1;
+  }
+  > main > :nth-child(2) {
+    --i: 2;
+  }
+  > main > :nth-child(3) {
+    --i: 3;
+  }
+  > main > :nth-child(4) {
+    --i: 4;
+  }
+  > main > :nth-child(5) {
+    --i: 5;
+  }
+  > main > :nth-child(6) {
+    --i: 6;
+  }
+
+  > footer {
+    --i: 7;
+  }
+}

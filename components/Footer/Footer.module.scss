@@ -1,40 +1,11 @@
 .inner {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  gap: 72px;
-  padding-top: 88px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 20px;
   padding-bottom: 40px;
-  text-align: center;
-}
-
-.signoff {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
-
-.thanks {
-  font-size: 20px;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-}
-
-.muted {
-  color: #8a8a8a;
-}
-
-.meta {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #8a8a8a;
-
-  a {
-    transition: color 0.2s ease;
-
-    &:hover {
-      color: #fff;
-    }
-  }
+  font-size: 13px;
+  color: var(--muted);
 }

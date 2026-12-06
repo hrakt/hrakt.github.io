@@ -1,15 +1,26 @@
 import "../styles/globals.css";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
-import { Inter_Tight } from "next/font/google";
+import localFont from "next/font/local";
 import * as gtag from "../lib/gtag";
 import { Analytics } from "@vercel/analytics/react";
 
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+// Self-hosted variable fonts (Latin subset, SIL Open Font License).
+// next/font preloads them and builds size-matched fallbacks, so the big
+// hero name doesn't jump when the real font arrives.
+const hostGrotesk = localFont({
+  src: "../styles/fonts/HostGrotesk-latin-var.woff2",
+  weight: "400 800",
   display: "swap",
+  fallback: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+});
+
+const geistMono = localFont({
+  src: "../styles/fonts/GeistMono-latin-var.woff2",
+  weight: "500 600",
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 });
 
 const MyApp = ({ Component, pageProps }) => {
@@ -28,7 +39,8 @@ const MyApp = ({ Component, pageProps }) => {
     <>
       <style jsx global>{`
         :root {
-          --font-sans: ${interTight.style.fontFamily};
+          --font-sans: ${hostGrotesk.style.fontFamily};
+          --font-mono: ${geistMono.style.fontFamily};
         }
       `}</style>
       <Component {...pageProps} />

@@ -1,16 +1,16 @@
+// A full-width band. The vertical frame lines are drawn once for the whole
+// page by the layout; each bordered band adds the horizontal rule under it
+// and the blue "+" crop marks where that rule meets the frame.
+
 .section {
+  position: relative;
   width: 100%;
 }
 
-.bordered {
-  border-bottom: 1px dashed var(--line);
-}
-
 .col {
+  position: relative;
   width: min(var(--col), calc(100% - 2 * var(--gutter)));
   margin: 0 auto;
-  border-left: 1px dashed var(--line);
-  border-right: 1px dashed var(--line);
   padding-left: var(--gutter);
   padding-right: var(--gutter);
 }
@@ -20,11 +20,94 @@
   padding-right: 0;
 }
 
-.dark {
-  background: #000;
-  color: #fff;
+.bordered {
+  // Section rule, sitting on the band's bottom edge.
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--line);
+    pointer-events: none;
+  }
 
-  .col {
-    border-color: #1f1f1f;
+  // Crop marks where the rule crosses the frame.
+  .col::before,
+  .col::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    width: 9px;
+    height: 9px;
+    background: linear-gradient(var(--accent), var(--accent)) center / 1px 9px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) center / 9px 1px no-repeat;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .col::before {
+    left: -5px;
+  }
+
+  .col::after {
+    right: -5px;
+  }
+}
+
+// ---- Page-load sequence (home only; the layout adds .page-intro) ----
+// Lines draw first, then crop marks pop in, then each band's content fades
+// up, staggered top to bottom by --i (set per band in the layout styles).
+// Only for visitors who haven't asked for reduced motion.
+
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+@keyframes ruleIn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes markIn {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-45deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes contentIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(.page-intro) {
+    .bordered::after {
+      transform-origin: center;
+      animation: ruleIn 0.9s calc(0.2s + var(--i, 0) * 0.08s) $ease both;
+    }
+
+    .bordered .col::before,
+    .bordered .col::after {
+      animation: markIn 0.5s calc(0.75s + var(--i, 0) * 0.08s) $ease both;
+    }
+
+    .col > * {
+      animation: contentIn 0.8s calc(0.6s + var(--i, 0) * 0.1s) $ease both;
+    }
   }
 }

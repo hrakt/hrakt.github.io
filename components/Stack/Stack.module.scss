@@ -1,0 +1,112 @@
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.section {
+  padding-top: 28px;
+  padding-bottom: 32px;
+}
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+
+  &:hover .track,
+  &:focus-within .track,
+  &.paused .track {
+    animation-play-state: paused;
+  }
+
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -8px -6px -8px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+
+  // Bigger invisible hit area for touch.
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  &:hover {
+    color: var(--accent);
+    background: var(--accent-tint);
+  }
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 32s linear infinite;
+}
+
+.set {
+  display: flex;
+  gap: 10px;
+  padding-right: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #e4e4e4;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  i {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .track {
+    animation: none;
+    width: auto;
+  }
+  .set {
+    flex-wrap: wrap;
+  }
+  .set[aria-hidden] {
+    display: none;
+  }
+  .toggle {
+    display: none;
+  }
+}

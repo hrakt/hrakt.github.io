@@ -1,95 +1,129 @@
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 .hero {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 40px;
-  padding-top: 28px;
-  padding-bottom: 40px;
-
-  > * {
-    animation: rise 0.7s var(--ease-out) both;
-  }
-  > :nth-child(2) {
-    animation-delay: 0.08s;
-  }
-  > :nth-child(3) {
-    animation-delay: 0.16s;
-  }
-}
-
-.logo {
-  display: inline-flex;
-  color: var(--fg);
+  gap: 32px;
+  padding-top: 80px;
+  padding-bottom: 48px;
 }
 
 .intro {
   display: flex;
   flex-direction: column;
+  gap: 28px;
+}
+
+.name {
+  font-size: clamp(52px, 11vw, 84px);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
   gap: 4px;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.line {
-  font-size: var(--display);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
+.role {
+  font-weight: 500;
 }
 
-.muted {
+.tagline {
   color: var(--muted);
-  max-width: 14em;
+  max-width: 22em;
 }
 
+// Role rotator: a one-line window the list slides through.
+.rot {
+  display: inline-block;
+  height: 1.5em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.rotInner {
+  display: flex;
+  flex-direction: column;
+
+  i {
+    font-style: normal;
+    color: var(--accent);
+  }
+}
+
+.rotInner > span {
+  display: block;
+  height: 1.5em;
+  white-space: nowrap;
+}
+
+// "Let's chat" + copy-email pill.
 .pill {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
-  padding: 5px 18px 5px 5px;
-  border: 1px solid var(--line);
+  gap: 6px;
+  padding: 5px;
   border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #e4e4e4;
 }
 
 .chat {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 20px;
   border-radius: 999px;
   background: var(--fg);
   color: #fff;
   font-size: 16px;
+  font-weight: 500;
   letter-spacing: -0.01em;
   transition: background 0.2s ease;
 
   &:hover {
-    background: #2a2a2a;
+    background: var(--accent);
   }
 }
 
-.resume {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  font-size: 13px;
-  line-height: 1.3;
-
-  &:hover .resumeSub {
-    color: var(--fg);
-  }
-}
-
-.resumeSub {
-  color: var(--muted);
+.copy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
   transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+// Email and "Copied" stacked in one cell; only one is visible at a time.
+.swap {
+  display: grid;
+
+  > span {
+    grid-area: 1 / 1;
+    transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+  }
+}
+
+.done {
+  color: var(--accent);
+}
+
+.off {
+  opacity: 0;
+  transform: translateY(4px);
 }
