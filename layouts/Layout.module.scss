@@ -45,9 +45,11 @@
 
 // Load sequence: the frame draws down first; bands then follow in order.
 .page:global(.page-intro) {
-  .frame::before,
-  .frame::after {
-    animation: frameIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @media (prefers-reduced-motion: no-preference) {
+    .frame::before,
+    .frame::after {
+      animation: frameIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
   }
 
   > header {

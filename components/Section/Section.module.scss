@@ -59,6 +59,7 @@
 // ---- Page-load sequence (home only; the layout adds .page-intro) ----
 // Lines draw first, then crop marks pop in, then each band's content fades
 // up, staggered top to bottom by --i (set per band in the layout styles).
+// Only for visitors who haven't asked for reduced motion.
 
 $ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -95,18 +96,20 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
-:global(.page-intro) {
-  .bordered::after {
-    transform-origin: center;
-    animation: ruleIn 0.9s calc(0.2s + var(--i, 0) * 0.08s) $ease both;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  :global(.page-intro) {
+    .bordered::after {
+      transform-origin: center;
+      animation: ruleIn 0.9s calc(0.2s + var(--i, 0) * 0.08s) $ease both;
+    }
 
-  .bordered .col::before,
-  .bordered .col::after {
-    animation: markIn 0.5s calc(0.75s + var(--i, 0) * 0.08s) $ease both;
-  }
+    .bordered .col::before,
+    .bordered .col::after {
+      animation: markIn 0.5s calc(0.75s + var(--i, 0) * 0.08s) $ease both;
+    }
 
-  .col > * {
-    animation: contentIn 0.8s calc(0.6s + var(--i, 0) * 0.1s) $ease both;
+    .col > * {
+      animation: contentIn 0.8s calc(0.6s + var(--i, 0) * 0.1s) $ease both;
+    }
   }
 }
