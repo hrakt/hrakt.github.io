@@ -92,30 +92,39 @@
 }
 
 .copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 4px 16px 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px 0 10px;
   border: 0;
   border-radius: 999px;
   background: none;
-  text-align: left;
-  line-height: 1.25;
   cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
 
-  &:hover .hint {
+  &:hover {
     color: var(--accent);
   }
 }
 
-.email {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 500;
+// Email and "Copied" stacked in one cell; only one is visible at a time.
+.swap {
+  display: grid;
+
+  > span {
+    grid-area: 1 / 1;
+    transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+  }
 }
 
-.hint {
-  font-size: 12px;
-  color: var(--muted);
-  transition: color 0.2s ease;
+.done {
+  color: var(--accent);
+}
+
+.off {
+  opacity: 0;
+  transform: translateY(4px);
 }
