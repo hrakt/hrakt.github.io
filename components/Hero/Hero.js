@@ -44,7 +44,7 @@ const RoleRotator = ({ items }) => {
           }}
         >
           {[...items, items[0]].map((r, i) => (
-            <span key={i} className={styles.role}>
+            <span key={i}>
               {r}
               <i>.</i>
             </span>

@@ -4,7 +4,9 @@ import styles from "./Footer.module.scss";
 
 const Footer = () => (
   <Section as="footer" bordered={false} className={styles.inner}>
-    <span>
+    {/* The year can differ between a cached static page and the visitor's
+        clock around New Year; that one-word difference is expected. */}
+    <span suppressHydrationWarning>
       © {new Date().getFullYear()} {site.name}
     </span>
   </Section>
