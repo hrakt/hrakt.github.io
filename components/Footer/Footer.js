@@ -7,7 +7,6 @@ const Footer = () => (
     <span>
       © {new Date().getFullYear()} {site.name}
     </span>
-    <span>Built with Next.js, hosted on Vercel</span>
   </Section>
 );
 
