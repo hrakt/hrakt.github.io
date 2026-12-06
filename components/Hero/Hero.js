@@ -73,21 +73,24 @@ const CopyEmail = ({ email }) => {
   };
 
   return (
-    <button
-      type="button"
-      className={styles.copy}
-      onClick={copy}
-      aria-label={`Copy email address ${email}`}
-    >
-      {/* Both labels share one grid cell so the pill never changes width. */}
-      <span className={styles.swap} aria-hidden="true">
-        <span className={copied ? styles.off : undefined}>{email}</span>
-        <span className={`${styles.done} ${copied ? "" : styles.off}`}>Copied</span>
-      </span>
+    <>
+      <button
+        type="button"
+        className={styles.copy}
+        onClick={copy}
+        aria-label={`Copy email address ${email}`}
+      >
+        {/* Both labels share one grid cell so the pill never changes width. */}
+        <span className={styles.swap} aria-hidden="true">
+          <span className={copied ? styles.off : undefined}>{email}</span>
+          <span className={`${styles.done} ${copied ? "" : styles.off}`}>Copied</span>
+        </span>
+      </button>
+      {/* Outside the button: a button's children aren't read as live text. */}
       <span className="sr-only" aria-live="polite">
         {copied ? "Email address copied" : ""}
       </span>
-    </button>
+    </>
   );
 };
 
