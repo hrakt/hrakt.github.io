@@ -23,7 +23,8 @@ const RoleRotator = ({ items }) => {
   }, [steps]);
 
   useEffect(() => {
-    if (index !== steps) return;
+    // >= not ===: if a throttled timer ticks past the end, still wrap.
+    if (index < steps) return;
     const id = setTimeout(() => {
       setAnimate(false);
       setIndex(0);
