@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Section from "../Section/Section";
 import ContactDialog from "../ContactDialog/ContactDialog";
 import { site, roles } from "../../lib/site";
-import styles from "./Hero.module.scss";
+import styles from "./Hero.module.css";
 
 const HOLD_MS = 2200;
 const SLIDE_MS = 600;

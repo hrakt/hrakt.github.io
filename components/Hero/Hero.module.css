@@ -37,7 +37,7 @@
   max-width: 22em;
 }
 
-// Role rotator: a one-line window the list slides through.
+/* Role rotator: a one-line window the list slides through. */
 .rot {
   display: inline-block;
   height: 1.5em;
@@ -49,7 +49,7 @@
   display: flex;
   flex-direction: column;
 
-  i {
+  & i {
     font-style: normal;
     color: var(--accent);
   }
@@ -61,7 +61,7 @@
   white-space: nowrap;
 }
 
-// "Let's chat" + copy-email pill.
+/* "Let's chat" + copy-email pill. */
 .pill {
   display: inline-flex;
   align-items: center;
@@ -112,11 +112,11 @@
   }
 }
 
-// Email and "Copied" stacked in one cell; only one is visible at a time.
+/* Email and "Copied" stacked in one cell; only one is visible at a time. */
 .swap {
   display: grid;
 
-  > span {
+  & > span {
     grid-area: 1 / 1;
     transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
   }
