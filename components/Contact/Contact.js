@@ -2,7 +2,7 @@ import Link from "next/link";
 import Section from "../Section/Section";
 import SectionHead from "../SectionHead/SectionHead";
 import { site } from "../../lib/site";
-import styles from "./Contact.module.scss";
+import styles from "./Contact.module.css";
 
 const ICONS = {
   email: "M3 6.5h18v11H3z M3 7l9 6.5L21 7",
