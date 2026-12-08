@@ -1,5 +1,4 @@
 import Section from "../Section/Section";
-import SectionHead from "../SectionHead/SectionHead";
 import { site } from "../../lib/site";
 import { about, experience, education, skills } from "../../lib/resume";
 import styles from "./About.module.scss";
@@ -53,7 +52,7 @@ export const Experience = () => (
       <h2 id="resume" className={styles.h2}>
         Résumé
       </h2>
-      <a className={styles.download} href={site.resume} download="Hrak_Torousian_Resume.pdf">
+      <a className={styles.download} href={site.resume} download={site.resumeFilename}>
         <DownloadIcon />
         Download PDF
       </a>

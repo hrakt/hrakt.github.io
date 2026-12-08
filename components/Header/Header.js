@@ -27,7 +27,7 @@ const Header = () => (
     <nav className={styles.nav}>
       <NavLink href="/about">About</NavLink>
       <NavLink href="/blog">Writing</NavLink>
-      <a href={site.resume} download="Hrak_Torousian_Resume.pdf">
+      <a href={site.resume} download={site.resumeFilename}>
         Résumé
       </a>
     </nav>

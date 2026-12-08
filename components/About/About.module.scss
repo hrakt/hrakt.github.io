@@ -43,7 +43,7 @@
 .portrait {
   width: 160px;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 808 / 1088; // Portrait.jpg's own shape, so nothing is cropped
   object-fit: cover;
   border-radius: 10px;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
