@@ -1,6 +1,8 @@
-// A full-width band. The vertical frame lines are drawn once for the whole
-// page by the layout; each bordered band adds the horizontal rule under it
-// and the blue "+" crop marks where that rule meets the frame.
+/*
+ * A full-width band. The vertical frame lines are drawn once for the whole
+ * page by the layout; each bordered band adds the horizontal rule under it
+ * and the blue "+" crop marks where that rule meets the frame.
+ */
 
 .section {
   position: relative;
@@ -21,7 +23,7 @@
 }
 
 .bordered {
-  // Section rule, sitting on the band's bottom edge.
+  /* Section rule, sitting on the band's bottom edge. */
   &::after {
     content: "";
     position: absolute;
@@ -33,7 +35,7 @@
     pointer-events: none;
   }
 
-  // Crop marks where the rule crosses the frame.
+  /* Crop marks where the rule crosses the frame. */
   .col::before,
   .col::after {
     content: "";
@@ -56,12 +58,12 @@
   }
 }
 
-// ---- Page-load sequence (home only; the layout adds .page-intro) ----
-// Lines draw first, then crop marks pop in, then each band's content fades
-// up, staggered top to bottom by --i (set per band in the layout styles).
-// Only for visitors who haven't asked for reduced motion.
-
-$ease: cubic-bezier(0.22, 1, 0.36, 1);
+/*
+ * ---- Page-load sequence (home only; the layout adds .page-intro) ----
+ * Lines draw first, then crop marks pop in, then each band's content fades
+ * up, staggered top to bottom by --i (set per band in the layout styles).
+ * Only for visitors who haven't asked for reduced motion.
+ */
 
 @keyframes ruleIn {
   from {
@@ -95,19 +97,20 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(.page-intro) {
-    .bordered::after {
-      transform-origin: center;
-      animation: ruleIn 0.9s calc(0.2s + var(--i, 0) * 0.08s) $ease both;
-    }
+  /* :global(.page-intro) is written out on each selector (not nested as a
+     parent rule) so every selector keeps a local class, as CSS Modules
+     requires. */
+  :global(.page-intro) .bordered::after {
+    transform-origin: center;
+    animation: ruleIn 0.9s calc(0.2s + var(--i, 0) * 0.08s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 
-    .bordered .col::before,
-    .bordered .col::after {
-      animation: markIn 0.5s calc(0.75s + var(--i, 0) * 0.08s) $ease both;
-    }
+  :global(.page-intro) .bordered .col::before,
+  :global(.page-intro) .bordered .col::after {
+    animation: markIn 0.5s calc(0.75s + var(--i, 0) * 0.08s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 
-    .col > * {
-      animation: contentIn 0.8s calc(0.6s + var(--i, 0) * 0.1s) $ease both;
-    }
+  :global(.page-intro) .col > * {
+    animation: contentIn 0.8s calc(0.6s + var(--i, 0) * 0.1s) cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }

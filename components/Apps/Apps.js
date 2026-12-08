@@ -1,6 +1,6 @@
 import Section from "../Section/Section";
 import SectionHead from "../SectionHead/SectionHead";
-import styles from "./Apps.module.scss";
+import styles from "./Apps.module.css";
 
 const Arrow = () => (
   <svg

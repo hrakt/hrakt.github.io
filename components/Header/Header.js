@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import Section from "../Section/Section";
 import Logo from "../Logo/Logo";
 import { site } from "../../lib/site";
-import styles from "./Header.module.scss";
+import styles from "./Header.module.css";
 
 const NavLink = ({ href, children }) => {
   const { pathname } = useRouter();

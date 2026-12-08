@@ -1,4 +1,4 @@
-import styles from "./Logo.module.scss";
+import styles from "./Logo.module.css";
 
 // Bracket wordmark: [h] that opens to [hrak.dev] when its link is hovered
 // or focused.

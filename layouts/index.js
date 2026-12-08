@@ -2,7 +2,7 @@ import Head from "next/head";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import { site } from "../lib/site";
-import styles from "./Layout.module.scss";
+import styles from "./Layout.module.css";
 
 // `intro` plays the page-load sequence: frame lines draw in, then the
 // content fades up band by band.

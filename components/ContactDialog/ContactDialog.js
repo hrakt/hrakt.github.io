@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { site } from "../../lib/site";
-import styles from "./ContactDialog.module.scss";
+import styles from "./ContactDialog.module.css";
 
 // A modal contact form built on the native <dialog>: Esc closes it, focus is
 // kept inside while open and returned to the opener afterwards. The same

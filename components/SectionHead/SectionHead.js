@@ -1,4 +1,4 @@
-import styles from "./SectionHead.module.scss";
+import styles from "./SectionHead.module.css";
 
 // Section title on the left; on the right a short grey note and/or a small
 // control (e.g. a pause button).

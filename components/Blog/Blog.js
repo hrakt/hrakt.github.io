@@ -2,7 +2,7 @@ import Link from "next/link";
 import Section from "../Section/Section";
 import PageHeader from "./PageHeader";
 import { formatDate } from "./formatDate";
-import styles from "./Blog.module.scss";
+import styles from "./Blog.module.css";
 
 const Blog = ({ posts }) => (
   <>

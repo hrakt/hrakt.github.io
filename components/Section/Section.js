@@ -1,4 +1,4 @@
-import styles from "./Section.module.scss";
+import styles from "./Section.module.css";
 
 // One full-width band of the page. The inner column carries the framing
 // lines; bordered bands also get a rule underneath with blue "+" marks
