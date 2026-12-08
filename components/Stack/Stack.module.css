@@ -43,7 +43,7 @@
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
 
-  // Bigger invisible hit area for touch.
+  /* Bigger invisible hit area for touch. */
   position: relative;
   &::before {
     content: "";
@@ -82,7 +82,7 @@
   font-weight: 500;
   white-space: nowrap;
 
-  i {
+  & i {
     display: block;
     width: 6px;
     height: 6px;

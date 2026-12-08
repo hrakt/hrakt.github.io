@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Section from "../Section/Section";
 import SectionHead from "../SectionHead/SectionHead";
-import styles from "./Stack.module.scss";
+import styles from "./Stack.module.css";
 
 const Chips = ({ items, hidden }) => (
   <ul className={styles.set} aria-hidden={hidden || undefined}>
