@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Section from "../Section/Section";
+import ContactDialog from "../ContactDialog/ContactDialog";
 import { site, roles } from "../../lib/site";
 import styles from "./Hero.module.scss";
 
@@ -14,7 +15,11 @@ const RoleRotator = ({ items }) => {
   const [animate, setAnimate] = useState(true);
 
   useEffect(() => {
-    if (steps < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      steps < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
     const id = setInterval(() => {
       setAnimate(true);
       setIndex((i) => i + 1);
@@ -40,7 +45,9 @@ const RoleRotator = ({ items }) => {
           className={styles.rotInner}
           style={{
             transform: `translateY(${-index * 1.5}em)`,
-            transition: animate ? `transform ${SLIDE_MS}ms cubic-bezier(0.7, 0, 0.2, 1)` : "none",
+            transition: animate
+              ? `transform ${SLIDE_MS}ms cubic-bezier(0.7, 0, 0.2, 1)`
+              : "none",
           }}
         >
           {[...items, items[0]].map((r, i) => (
@@ -84,7 +91,9 @@ const CopyEmail = ({ email }) => {
         {/* Both labels share one grid cell so the pill never changes width. */}
         <span className={styles.swap} aria-hidden="true">
           <span className={copied ? styles.off : undefined}>{email}</span>
-          <span className={`${styles.done} ${copied ? "" : styles.off}`}>Copied</span>
+          <span className={`${styles.done} ${copied ? "" : styles.off}`}>
+            Copied
+          </span>
         </span>
       </button>
       {/* Outside the button: a button's children aren't read as live text. */}
@@ -95,25 +104,35 @@ const CopyEmail = ({ email }) => {
   );
 };
 
-const Hero = () => (
-  <Section className={styles.hero}>
-    <div className={styles.intro}>
-      <h1 className={styles.name}>{site.name}</h1>
-      <div className={styles.lines}>
-        <p className={styles.role}>
-          <RoleRotator items={roles} />
-        </p>
-        <p className={styles.tagline}>{site.tagline}</p>
-      </div>
-    </div>
+const Hero = () => {
+  const [chatOpen, setChatOpen] = useState(false);
 
-    <div className={styles.pill}>
-      <a className={styles.chat} href={`mailto:${site.email}`}>
-        Let&rsquo;s chat
-      </a>
-      <CopyEmail email={site.email} />
-    </div>
-  </Section>
-);
+  return (
+    <Section className={styles.hero}>
+      <div className={styles.intro}>
+        <h1 className={styles.name}>{site.name}</h1>
+        <div className={styles.lines}>
+          <p className={styles.role}>
+            <RoleRotator items={roles} />
+          </p>
+          <p className={styles.tagline}>{site.tagline}</p>
+        </div>
+      </div>
+
+      <div className={styles.pill}>
+        <button
+          type="button"
+          className={styles.chat}
+          onClick={() => setChatOpen(true)}
+          aria-haspopup="dialog"
+        >
+          Let&rsquo;s chat
+        </button>
+        <CopyEmail email={site.email} />
+      </div>
+      <ContactDialog open={chatOpen} onClose={() => setChatOpen(false)} />
+    </Section>
+  );
+};
 
 export default Hero;

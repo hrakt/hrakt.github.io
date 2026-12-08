@@ -77,7 +77,10 @@
   align-items: center;
   min-height: 44px;
   padding: 0 20px;
+  border: 0;
   border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
   background: var(--fg);
   color: #fff;
   font-size: 16px;
