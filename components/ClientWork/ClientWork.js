@@ -1,6 +1,6 @@
 import Section from "../Section/Section";
 import SectionHead from "../SectionHead/SectionHead";
-import styles from "./ClientWork.module.scss";
+import styles from "./ClientWork.module.css";
 
 const ClientWork = ({ items }) => (
   <Section aria-labelledby="clients" className={styles.section}>
