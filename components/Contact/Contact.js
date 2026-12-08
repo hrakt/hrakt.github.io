@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Section from "../Section/Section";
 import SectionHead from "../SectionHead/SectionHead";
+import { site } from "../../lib/site";
 import styles from "./Contact.module.scss";
 
 const ICONS = {
@@ -51,7 +52,7 @@ const LinkTile = ({ link }) => {
       href={link.href}
       className={styles.tile}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-      {...(link.icon === "resume" && { download: true })}
+      {...(link.icon === "resume" && { download: site.resumeFilename })}
     >
       {body}
     </a>
