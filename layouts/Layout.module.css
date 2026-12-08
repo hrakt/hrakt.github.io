@@ -2,7 +2,7 @@
   position: relative;
 }
 
-// The two vertical frame lines, drawn once for the whole page.
+/* The two vertical frame lines, drawn once for the whole page. */
 .frame {
   position: absolute;
   top: 0;
@@ -43,7 +43,7 @@
   }
 }
 
-// Load sequence: the frame draws down first; bands then follow in order.
+/* Load sequence: the frame draws down first; bands then follow in order. */
 .page:global(.page-intro) {
   @media (prefers-reduced-motion: no-preference) {
     .frame::before,
@@ -52,30 +52,30 @@
     }
   }
 
-  > header {
+  & > header {
     --i: 0;
   }
 
-  > main > :nth-child(1) {
+  & > main > :nth-child(1) {
     --i: 1;
   }
-  > main > :nth-child(2) {
+  & > main > :nth-child(2) {
     --i: 2;
   }
-  > main > :nth-child(3) {
+  & > main > :nth-child(3) {
     --i: 3;
   }
-  > main > :nth-child(4) {
+  & > main > :nth-child(4) {
     --i: 4;
   }
-  > main > :nth-child(5) {
+  & > main > :nth-child(5) {
     --i: 5;
   }
-  > main > :nth-child(6) {
+  & > main > :nth-child(6) {
     --i: 6;
   }
 
-  > footer {
+  & > footer {
     --i: 7;
   }
 }
