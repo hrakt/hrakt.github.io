@@ -1,6 +1,6 @@
 import Section from "../Section/Section";
 import { site } from "../../lib/site";
-import styles from "./Footer.module.scss";
+import styles from "./Footer.module.css";
 
 const Footer = () => (
   <Section as="footer" bordered={false} className={styles.inner}>
