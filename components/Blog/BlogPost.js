@@ -2,7 +2,7 @@ import { documentToReactComponents } from "@contentful/rich-text-react-renderer"
 import Section from "../Section/Section";
 import PageHeader from "./PageHeader";
 import { formatDate } from "./formatDate";
-import styles from "./BlogPost.module.scss";
+import styles from "./BlogPost.module.css";
 
 const BlogPost = ({ post }) => (
   <>

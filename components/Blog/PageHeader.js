@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Section from "../Section/Section";
-import styles from "./Blog.module.scss";
+import styles from "./Blog.module.css";
 
 // Back link + two-line title, shared by the blog list and posts. The site
 // header (logo, nav) comes from the layout.

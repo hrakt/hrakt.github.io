@@ -9,32 +9,32 @@
   line-height: 1.7;
   color: #262626;
 
-  > * + * {
+  & > * + * {
     margin-top: 1.1em;
   }
 
-  h2,
-  h3,
-  h4 {
+  & h2,
+  & h3,
+  & h4 {
     color: var(--fg);
     letter-spacing: -0.025em;
     line-height: 1.25;
     margin-top: 2em;
   }
 
-  h2 {
+  & h2 {
     font-size: 24px;
   }
 
-  h3 {
+  & h3 {
     font-size: 20px;
   }
 
-  p {
+  & p {
     margin: 0;
   }
 
-  a {
+  & a {
     text-decoration: underline;
     text-decoration-color: var(--line);
     text-underline-offset: 3px;
@@ -45,33 +45,33 @@
     }
   }
 
-  ul,
-  ol {
+  & ul,
+  & ol {
     padding-left: 1.2em;
   }
 
-  ul {
+  & ul {
     list-style: disc;
   }
 
-  li + li {
+  & li + li {
     margin-top: 0.4em;
   }
 
-  blockquote {
+  & blockquote {
     margin: 1.5em 0;
     padding-left: 16px;
     border-left: 2px solid var(--fg);
     color: var(--muted);
   }
 
-  hr {
+  & hr {
     border: 0;
     border-top: 1px dashed var(--line);
     margin: 2em 0;
   }
 
-  code {
+  & code {
     font-size: 0.9em;
     background: var(--tile);
     padding: 0.1em 0.35em;
