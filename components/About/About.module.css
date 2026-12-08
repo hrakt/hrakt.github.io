@@ -1,4 +1,4 @@
-// ---- Intro: big title, two paragraphs, portrait ----
+/* ---- Intro: big title, two paragraphs, portrait ---- */
 
 .intro {
   display: grid;
@@ -43,11 +43,11 @@
 .portrait {
   width: 160px;
   height: auto;
-  aspect-ratio: 808 / 1088; // Portrait.jpg's own shape, so nothing is cropped
+  aspect-ratio: 808 / 1088; /* Portrait.jpg's own shape, so nothing is cropped */
   object-fit: cover;
   border-radius: 10px;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
-  // On phones the portrait sits above the text.
+  /* On phones the portrait sits above the text. */
   order: -1;
 
   @media (min-width: 640px) {
@@ -56,7 +56,7 @@
   }
 }
 
-// ---- Résumé blocks ----
+/* ---- Résumé blocks ---- */
 
 .block {
   padding-top: 28px;
@@ -163,7 +163,7 @@
   line-height: 1.55;
   color: #4a4a4a;
 
-  li::marker {
+  & li::marker {
     color: var(--accent);
   }
 }

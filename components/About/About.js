@@ -1,7 +1,7 @@
 import Section from "../Section/Section";
 import { site } from "../../lib/site";
 import { about, experience, education, skills } from "../../lib/resume";
-import styles from "./About.module.scss";
+import styles from "./About.module.css";
 
 const DownloadIcon = () => (
   <svg
